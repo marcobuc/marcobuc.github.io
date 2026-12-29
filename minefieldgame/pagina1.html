@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+
+    <title>Pagina di esempi HTML</title>
+
+    <style>
+      table, th, td {
+        border: 1px solid yellow;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      th, td {
+        text-align: center;
+      }
+      .gaia {
+        text-align: center;
+        border: 1px solid yellow;
+      }
+    </style>
+
+    <script language="javascript">
+      var started = false;
+      function changeTime() {
+        console.log("Inizio changeTime....");
+
+        var result = 0;
+        console.log("result = " + result);
+        result = 5 + (9-3) * 27 / 4; 
+        console.log("result = " + result);
+        result =  result * 2;
+        console.log("result = " + result);
+
+        if(started) {
+          var currentDate = new Date();
+          console.log("date = " + currentDate);
+
+          var timeText = document.getElementById("time-text");
+          var hours   = twoDigits(currentDate.getHours());
+          var minutes = twoDigits(currentDate.getMinutes());
+          var seconds = twoDigits(currentDate.getSeconds());
+          var txt = hours + ":" + minutes + ":" + seconds;
+          timeText.innerHTML = txt;
+
+          console.log("Setto timer tra 1 sec.");
+          setTimeout(changeTime, 1000);
+        }
+
+        console.log("Fine changeTime.");
+      }
+      function twoDigits(txt) {
+        txt = "" + txt;
+        if (txt.length <= 1) {
+          txt = "0" + txt;
+        } 
+        return txt;
+      }
+      function startTimer() {
+        started = true;
+        changeTime();
+      }
+      function stopTimer() {
+        started = false;
+      }
+      function resetTime() {
+        stopTimer();
+        var timeText = document.getElementById("time-text");
+        timeText.innerHTML = "BOOOOH";
+      }
+    </script>
+  </head>
+
+  <body _onload="startTimer()">
+    <h1>Pagina di prova di Gaia</h1>
+
+    <p>
+      Sono le ore: <b id="time-text">BOOOOH</b> 
+      <button onclick="startTimer();">Start timer</button>
+      <button onclick="stopTimer();" >Stop timer</button>
+      <button onclick="resetTime();" >Reset time</button>
+    </p>
+
+    <p style="color: red; font-family: Verdana, Geneva, Tahoma, sans-serif; text-align: center;">
+      Ciao, qui scrivo un po' di cose.
+      Ecco qui. Teso molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo, molto lungo.
+    </p>
+    <p>
+      Ecco anche altre cose. <br/>
+      Ma qui vorrei andare a capo.<br>Anche <span style="color: green; font-size: 18px; font-weight: bold;">qui voglio</span>  andare a capo.
+    </p>
+    <h2>Sottotitolo livello 2</h2>
+    <p>
+      Ciao
+      <p>
+        ciao
+        mahlzeit
+      </p>
+    </p>
+
+    <div align="center" style="width: 100%;">
+      <table width="90%" cellspacing="0">
+        <tr>
+          <td>cella 1,1</td>
+          <td>cella 1,2</td>
+          <td>cella 1,3</td>
+          <td>cella 1,4</td>
+        </tr>
+        <tr>
+          <td>cella 2,1</td>
+          <td>cella 2,2</td>
+          <td>cella 2,3</td>
+          <td>cella 2,4</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3>Sottotitolo livello 3</h3>
+    <ul>
+      <li>testo numero uno, lungo, lunghissimo, lunghissimo, lunghissimo,
+        lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo,
+        lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo,
+        lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo,
+        lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo, lunghissimo
+      </li>
+      <li>testo numero due</li>
+      <li>testo numero tre</liv>
+    </ul>
+    <ol>
+      <li>testo numero uno</li>
+      <li>testo numero due</li>
+      <li>testo numero tre</li>
+    </ol>
+
+
+
+  </body>
+</html>
