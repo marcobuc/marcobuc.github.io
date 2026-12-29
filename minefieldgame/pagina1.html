@@ -25,9 +25,15 @@
       function changeTime() {
         console.log("Inizio changeTime....");
 
+        var result = 0;
+        console.log("result = " + result);
+        result = 5 + (9-3) * 27 / 4; 
+        console.log("result = " + result);
+        result =  result * 2;
+        console.log("result = " + result);
+
         if(started) {
           var currentDate = new Date();
-
           console.log("date = " + currentDate);
 
           var timeText = document.getElementById("time-text");
